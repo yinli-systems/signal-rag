@@ -1,21 +1,15 @@
 # SignalRAG
 
+**Retrieval, reranking and citation verification · research workbench**
+
 Web-search RAG workbench for provider routing, source extraction, citation
 verification, corrective retrieval, and extractive fallback.
+
+[Evidence](#evidence-snapshot) · [Run locally](#quick-start) · [FinanceMTEB evaluation](evals/retrieval/finmteb_zh/RESULTS.md) · [Architecture](#architecture)
 
 SignalRAG is a research and evaluation repository, not a hosted search product.
 The runnable application lives in `fast_rag/`; migrated retrieval benchmarks are
 kept as isolated subprojects under `evals/`.
-
-## What Is Implemented
-
-- concurrent search across configured providers and HTML fallbacks;
-- query planning for lookup, comparison, freshness, and multi-step research;
-- reciprocal-rank fusion, source-aware passage ranking, and context packing;
-- cited answer generation with claim-level citation checks;
-- corrective retrieval and an API-free extractive fallback;
-- conservative page, planner, and response caches;
-- a Chromium search URL and Manifest V3 extension.
 
 ## Evidence Snapshot
 
@@ -32,7 +26,7 @@ Artifacts are stored in [`benchmark_results/`](benchmark_results/). The realisti
 suite intentionally removes include-domain allowlists, but it remains curated and
 should not be described as anonymized user traffic.
 
-## Quick Start
+### Separate reranking experiment
 
 The isolated [FinanceMTEB reranking subproject](evals/retrieval/finmteb_zh/RESULTS.md)
 also contains a corrected four-arm BF16/NF4 GPU matrix: two tasks, **72 distinct
@@ -42,6 +36,18 @@ or SOTA result. Each precision selected its blend on train separately (DISC
 alpha 0.30 versus 0.15), so it does not isolate quantization error at one fixed
 strategy. CI checks the frozen strategy, candidate hashes, four order seeds,
 and all 26 archived payload digests. This is separate from the RAG suites above.
+
+## What Is Implemented
+
+- concurrent search across configured providers and HTML fallbacks;
+- query planning for lookup, comparison, freshness, and multi-step research;
+- reciprocal-rank fusion, source-aware passage ranking, and context packing;
+- cited answer generation with claim-level citation checks;
+- corrective retrieval and an API-free extractive fallback;
+- conservative page, planner, and response caches;
+- a Chromium search URL and Manifest V3 extension.
+
+## Quick Start
 
 ```bash
 python3 -m venv .venv
